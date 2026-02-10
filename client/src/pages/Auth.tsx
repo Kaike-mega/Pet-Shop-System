@@ -12,17 +12,17 @@ import { useLocation } from "wouter";
 import { useEffect } from "react";
 
 const loginSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(6),
+  email: z.string().email("E-mail inválido"),
+  password: z.string().min(6, "Mínimo 6 caracteres"),
 });
 
 const registerSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  password: z.string().min(6),
+  name: z.string().min(2, "Nome muito curto"),
+  email: z.string().email("E-mail inválido"),
+  password: z.string().min(6, "Mínimo 6 caracteres"),
   confirmPassword: z.string(),
 }).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
+  message: "Senhas não conferem",
   path: ["confirmPassword"],
 });
 
@@ -45,19 +45,19 @@ export default function Auth() {
   });
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-muted/30 flex flex-col">
       <Navbar />
       <div className="flex-1 flex items-center justify-center p-4">
-        <Card className="w-full max-w-md border-none shadow-xl rounded-2xl">
+        <Card className="w-full max-w-md border shadow-xl rounded-2xl bg-background">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-display">Welcome to HappyPaws</CardTitle>
-            <CardDescription>Join our community of pet lovers</CardDescription>
+            <CardTitle className="text-2xl font-display">Bem-vindo à Orelha</CardTitle>
+            <CardDescription>Junte-se à nossa comunidade de amantes de pets</CardDescription>
           </CardHeader>
           <CardContent>
             <Tabs defaultValue="login">
               <TabsList className="grid w-full grid-cols-2 mb-6 rounded-xl">
-                <TabsTrigger value="login" className="rounded-lg">Login</TabsTrigger>
-                <TabsTrigger value="register" className="rounded-lg">Register</TabsTrigger>
+                <TabsTrigger value="login" className="rounded-lg">Entrar</TabsTrigger>
+                <TabsTrigger value="register" className="rounded-lg">Cadastrar</TabsTrigger>
               </TabsList>
 
               <TabsContent value="login">
@@ -68,7 +68,7 @@ export default function Auth() {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Email</FormLabel>
+                          <FormLabel>E-mail</FormLabel>
                           <FormControl><Input {...field} className="rounded-xl" /></FormControl>
                           <FormMessage />
                         </FormItem>
@@ -79,14 +79,14 @@ export default function Auth() {
                       name="password"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Password</FormLabel>
+                          <FormLabel>Senha</FormLabel>
                           <FormControl><Input type="password" {...field} className="rounded-xl" /></FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
                     <Button type="submit" className="w-full rounded-xl" disabled={loginMutation.isPending}>
-                      {loginMutation.isPending ? "Logging in..." : "Login"}
+                      {loginMutation.isPending ? "Entrando..." : "Entrar"}
                     </Button>
                   </form>
                 </Form>
@@ -100,7 +100,7 @@ export default function Auth() {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Name</FormLabel>
+                          <FormLabel>Nome</FormLabel>
                           <FormControl><Input {...field} className="rounded-xl" /></FormControl>
                           <FormMessage />
                         </FormItem>
@@ -111,7 +111,7 @@ export default function Auth() {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Email</FormLabel>
+                          <FormLabel>E-mail</FormLabel>
                           <FormControl><Input {...field} className="rounded-xl" /></FormControl>
                           <FormMessage />
                         </FormItem>
@@ -122,7 +122,7 @@ export default function Auth() {
                       name="password"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Password</FormLabel>
+                          <FormLabel>Senha</FormLabel>
                           <FormControl><Input type="password" {...field} className="rounded-xl" /></FormControl>
                           <FormMessage />
                         </FormItem>
@@ -133,14 +133,14 @@ export default function Auth() {
                       name="confirmPassword"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Confirm Password</FormLabel>
+                          <FormLabel>Confirmar Senha</FormLabel>
                           <FormControl><Input type="password" {...field} className="rounded-xl" /></FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
                     <Button type="submit" className="w-full rounded-xl" disabled={registerMutation.isPending}>
-                      {registerMutation.isPending ? "Creating Account..." : "Create Account"}
+                      {registerMutation.isPending ? "Criando Conta..." : "Criar Conta"}
                     </Button>
                   </form>
                 </Form>

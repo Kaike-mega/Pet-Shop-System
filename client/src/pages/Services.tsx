@@ -15,44 +15,44 @@ import { useState } from "react";
 const services = [
   {
     id: "bath",
-    title: "Bath & Brush",
-    description: "Deep clean shampoo, blow dry, ear cleaning, and nail trim.",
-    price: "$45",
+    title: "Banho & Tosa",
+    description: "Shampoo profundo, secagem, limpeza de ouvidos e corte de unhas.",
+    price: "R$ 60",
     icon: Bath,
-    color: "bg-blue-100 text-blue-600"
+    color: "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400"
   },
   {
     id: "grooming",
-    title: "Full Grooming",
-    description: "Includes bath package plus full haircut, styling, and perfume.",
-    price: "$75",
+    title: "Tosa Completa",
+    description: "Inclui pacote de banho mais corte de cabelo completo e estilo.",
+    price: "R$ 90",
     icon: Scissors,
-    color: "bg-purple-100 text-purple-600"
+    color: "bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400"
   },
   {
     id: "vet",
-    title: "Vet Consultation",
-    description: "General check-up, health assessment, and expert advice.",
-    price: "$60",
+    title: "Consulta Veterinária",
+    description: "Check-up geral, avaliação de saúde e conselhos de especialistas.",
+    price: "R$ 120",
     icon: Stethoscope,
-    color: "bg-green-100 text-green-600"
+    color: "bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400"
   },
   {
     id: "vaccine",
-    title: "Vaccination",
-    description: "Essential vaccines to keep your pet healthy and protected.",
-    price: "$35",
+    title: "Vacinação",
+    description: "Vacinas essenciais para manter seu pet saudável e protegido.",
+    price: "R$ 50",
     icon: Syringe,
-    color: "bg-red-100 text-red-600"
+    color: "bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400"
   }
 ];
 
 const formSchema = z.object({
-  userName: z.string().min(2, "Name required"),
-  contactPhone: z.string().min(10, "Phone required"),
-  petName: z.string().min(1, "Pet name required"),
+  userName: z.string().min(2, "Nome obrigatório"),
+  contactPhone: z.string().min(10, "Telefone obrigatório"),
+  petName: z.string().min(1, "Nome do pet obrigatório"),
   serviceType: z.string(),
-  date: z.string().refine((val) => !isNaN(Date.parse(val)), "Invalid date"),
+  date: z.string().refine((val) => !isNaN(Date.parse(val)), "Data inválida"),
 });
 
 export default function Services() {
@@ -75,7 +75,7 @@ export default function Services() {
     createAppointment.mutate({
       ...values,
       date: new Date(values.date),
-      userId: null // guest booking for now
+      userId: null
     }, {
       onSuccess: () => {
         setOpen(false);
@@ -85,14 +85,14 @@ export default function Services() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
+    <div className="min-h-screen bg-muted/30 pb-20">
       <Navbar />
 
       <div className="bg-primary text-white py-20">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">Pet Care Services</h1>
+          <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">Serviços para Pets</h1>
           <p className="text-primary-foreground/80 max-w-2xl mx-auto text-lg">
-            Professional care for your furry family members. Book an appointment today.
+            Cuidado profissional para seus familiares de quatro patas. Agende hoje mesmo.
           </p>
         </div>
       </div>
@@ -100,7 +100,7 @@ export default function Services() {
       <div className="container mx-auto px-4 -mt-10">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service) => (
-            <Card key={service.id} className="border-none shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <Card key={service.id} className="border shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-background">
               <CardHeader>
                 <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 ${service.color}`}>
                   <service.icon className="h-7 w-7" />
@@ -121,14 +121,14 @@ export default function Services() {
                         form.setValue("serviceType", service.id);
                       }}
                     >
-                      Book Now
+                      Agendar Agora
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="sm:max-w-[425px] rounded-2xl">
+                  <DialogContent className="sm:max-w-[425px] rounded-2xl bg-background border">
                     <DialogHeader>
-                      <DialogTitle>Book Appointment</DialogTitle>
+                      <DialogTitle>Agendar Serviço</DialogTitle>
                       <DialogDescription>
-                        Fill out the form below to schedule a visit.
+                        Preencha o formulário abaixo para agendar uma visita.
                       </DialogDescription>
                     </DialogHeader>
                     <Form {...form}>
@@ -138,9 +138,9 @@ export default function Services() {
                           name="userName"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Your Name</FormLabel>
+                              <FormLabel>Seu Nome</FormLabel>
                               <FormControl>
-                                <Input placeholder="John Doe" {...field} className="rounded-xl" />
+                                <Input placeholder="João Silva" {...field} className="rounded-xl" />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -151,9 +151,9 @@ export default function Services() {
                           name="contactPhone"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Phone Number</FormLabel>
+                              <FormLabel>Telefone</FormLabel>
                               <FormControl>
-                                <Input placeholder="(555) 123-4567" {...field} className="rounded-xl" />
+                                <Input placeholder="(11) 98765-4321" {...field} className="rounded-xl" />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -164,9 +164,9 @@ export default function Services() {
                           name="petName"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Pet's Name</FormLabel>
+                              <FormLabel>Nome do Pet</FormLabel>
                               <FormControl>
-                                <Input placeholder="Buddy" {...field} className="rounded-xl" />
+                                <Input placeholder="Rex" {...field} className="rounded-xl" />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -178,11 +178,11 @@ export default function Services() {
                             name="serviceType"
                             render={({ field }) => (
                               <FormItem>
-                                <FormLabel>Service</FormLabel>
+                                <FormLabel>Serviço</FormLabel>
                                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                                   <FormControl>
                                     <SelectTrigger className="rounded-xl">
-                                      <SelectValue placeholder="Select service" />
+                                      <SelectValue placeholder="Selecione" />
                                     </SelectTrigger>
                                   </FormControl>
                                   <SelectContent>
@@ -200,7 +200,7 @@ export default function Services() {
                             name="date"
                             render={({ field }) => (
                               <FormItem>
-                                <FormLabel>Date & Time</FormLabel>
+                                <FormLabel>Data & Hora</FormLabel>
                                 <FormControl>
                                   <Input type="datetime-local" {...field} className="rounded-xl" />
                                 </FormControl>
@@ -210,7 +210,7 @@ export default function Services() {
                           />
                         </div>
                         <Button type="submit" className="w-full rounded-xl mt-4" disabled={createAppointment.isPending}>
-                          {createAppointment.isPending ? "Booking..." : "Confirm Booking"}
+                          {createAppointment.isPending ? "Agendando..." : "Confirmar Agendamento"}
                         </Button>
                       </form>
                     </Form>

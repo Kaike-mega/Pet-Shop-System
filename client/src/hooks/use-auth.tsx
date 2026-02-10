@@ -26,17 +26,17 @@ function useLogin() {
         credentials: "include",
       });
       if (!res.ok) {
-        if (res.status === 401) throw new Error("Invalid email or password");
-        throw new Error("Login failed");
+        const errorData = await res.json();
+        throw new Error(errorData.message || "Falha no login");
       }
       return await res.json();
     },
     onSuccess: (user: User) => {
       queryClient.setQueryData([api.auth.me.path], user);
-      toast({ title: "Welcome back!", description: `Logged in as ${user.name}` });
+      toast({ title: "Bem-vindo!", description: `Olá, ${user.name}` });
     },
     onError: (error: Error) => {
-      toast({ title: "Login failed", description: error.message, variant: "destructive" });
+      toast({ title: "Falha no login", description: error.message, variant: "destructive" });
     },
   });
 }
@@ -54,16 +54,16 @@ function useRegister() {
       });
       if (!res.ok) {
         const error = await res.json();
-        throw new Error(error.message || "Registration failed");
+        throw new Error(error.message || "Falha no cadastro");
       }
       return await res.json();
     },
     onSuccess: (user: User) => {
       queryClient.setQueryData([api.auth.me.path], user);
-      toast({ title: "Welcome!", description: "Your account has been created successfully." });
+      toast({ title: "Bem-vindo!", description: "Sua conta foi criada com sucesso." });
     },
     onError: (error: Error) => {
-      toast({ title: "Registration failed", description: error.message, variant: "destructive" });
+      toast({ title: "Falha no cadastro", description: error.message, variant: "destructive" });
     },
   });
 }
@@ -74,11 +74,11 @@ function useLogout() {
   return useMutation({
     mutationFn: async () => {
       const res = await fetch(api.auth.logout.path, { method: "POST", credentials: "include" });
-      if (!res.ok) throw new Error("Logout failed");
+      if (!res.ok) throw new Error("Falha ao sair");
     },
     onSuccess: () => {
       queryClient.setQueryData([api.auth.me.path], null);
-      toast({ title: "Goodbye!", description: "You have been logged out." });
+      toast({ title: "Até logo!", description: "Você saiu da sua conta." });
     },
   });
 }
@@ -89,7 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryFn: async () => {
       const res = await fetch(api.auth.me.path, { credentials: "include" });
       if (res.status === 401) return null;
-      if (!res.ok) throw new Error("Failed to fetch user");
+      if (!res.ok) throw new Error("Falha ao buscar usuário");
       return await res.json();
     },
   });

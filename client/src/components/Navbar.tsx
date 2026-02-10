@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { useCart } from "@/hooks/use-cart";
-import { ShoppingCart, PawPrint, Menu, X, User as UserIcon, LogOut } from "lucide-react";
+import { ShoppingCart, PawPrint, Menu, X, User as UserIcon, LogOut, Sun, Moon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,18 +11,20 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { useTheme } from "next-themes";
 
 export function Navbar() {
   const [location] = useLocation();
   const { user, logoutMutation } = useAuth();
   const { count } = useCart();
   const [isOpen, setIsOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
 
   const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/products", label: "Shop" },
-    { href: "/services", label: "Services" },
-    { href: "/contact", label: "Contact" },
+    { href: "/", label: "Início" },
+    { href: "/products", label: "Produtos" },
+    { href: "/services", label: "Serviços" },
+    { href: "/contact", label: "Contato" },
   ];
 
   if (user?.role === "admin") {
@@ -49,7 +51,7 @@ export function Navbar() {
           <div className="bg-primary/10 p-2 rounded-full group-hover:bg-primary/20 transition-colors">
             <PawPrint className="h-6 w-6 text-primary" />
           </div>
-          <span className="font-display font-bold text-xl tracking-tight">HappyPaws</span>
+          <span className="font-display font-bold text-xl tracking-tight">Orelha</span>
         </Link>
 
         {/* Desktop Nav */}
@@ -61,6 +63,17 @@ export function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="hover:bg-primary/5"
+          >
+            <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+            <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+            <span className="sr-only">Alternar tema</span>
+          </Button>
+
           <Link href="/cart">
             <Button variant="ghost" size="icon" className="relative hover:bg-primary/5">
               <ShoppingCart className="h-5 w-5 text-foreground" />
@@ -91,19 +104,19 @@ export function Navbar() {
                 </div>
                 {user.role === 'admin' && (
                   <DropdownMenuItem asChild>
-                    <Link href="/admin">Dashboard</Link>
+                    <Link href="/admin">Painel</Link>
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem onClick={() => logoutMutation.mutate()} className="text-destructive focus:text-destructive cursor-pointer">
                   <LogOut className="mr-2 h-4 w-4" />
-                  Logout
+                  Sair
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <Link href="/auth">
               <Button size="sm" className="hidden md:flex bg-primary hover:bg-primary/90 rounded-xl px-6">
-                Login
+                Entrar
               </Button>
             </Link>
           )}
@@ -122,7 +135,7 @@ export function Navbar() {
                 ))}
                 {!user && (
                   <Link href="/auth" onClick={() => setIsOpen(false)}>
-                    <Button className="w-full mt-4">Login / Register</Button>
+                    <Button className="w-full mt-4">Entrar / Cadastrar</Button>
                   </Link>
                 )}
               </div>

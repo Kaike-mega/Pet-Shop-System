@@ -7,27 +7,27 @@ import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export default function Contact() {
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-muted/30 flex flex-col">
       <Navbar />
       
       <div className="flex-1 container mx-auto px-4 py-12">
-        <h1 className="text-4xl font-display font-bold text-center mb-4">Get in Touch</h1>
+        <h1 className="text-4xl font-display font-bold text-center mb-4">Entre em Contato</h1>
         <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-12">
-          Have questions about our products or services? We'd love to hear from you.
+          Tem dúvidas sobre nossos produtos ou serviços? Gostaríamos de ouvir você.
         </p>
 
         <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {/* Contact Info */}
           <div className="space-y-6">
-            <Card className="border-none shadow-md rounded-2xl">
+            <Card className="border shadow-md rounded-2xl bg-background">
               <CardContent className="p-8 space-y-6">
                 <div className="flex items-start gap-4">
                   <div className="bg-primary/10 p-3 rounded-full text-primary">
                     <MapPin className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg">Visit Us</h3>
-                    <p className="text-muted-foreground">123 Pet Street<br/>Cityville, ST 12345</p>
+                    <h3 className="font-bold text-lg">Visite-nos</h3>
+                    <p className="text-muted-foreground">Rua dos Pets, 123<br/>Cidade Pet, SP 12345</p>
                   </div>
                 </div>
                 
@@ -36,8 +36,8 @@ export default function Contact() {
                     <Phone className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg">Call Us</h3>
-                    <p className="text-muted-foreground">(555) 123-4567</p>
+                    <h3 className="font-bold text-lg">Ligue para nós</h3>
+                    <p className="text-muted-foreground">(11) 98765-4321</p>
                   </div>
                 </div>
 
@@ -46,8 +46,8 @@ export default function Contact() {
                     <Mail className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg">Email Us</h3>
-                    <p className="text-muted-foreground">hello@happypaws.com</p>
+                    <h3 className="font-bold text-lg">E-mail</h3>
+                    <p className="text-muted-foreground">ola@happypaws.com</p>
                   </div>
                 </div>
 
@@ -56,8 +56,8 @@ export default function Contact() {
                     <Clock className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg">Opening Hours</h3>
-                    <p className="text-muted-foreground">Mon-Fri: 9am - 7pm<br/>Sat-Sun: 10am - 5pm</p>
+                    <h3 className="font-bold text-lg">Horário de Funcionamento</h3>
+                    <p className="text-muted-foreground">Seg-Sex: 9h - 19h<br/>Sáb-Dom: 10h - 17h</p>
                   </div>
                 </div>
               </CardContent>
@@ -65,23 +65,23 @@ export default function Contact() {
           </div>
 
           {/* Contact Form */}
-          <Card className="border-none shadow-md rounded-2xl">
+          <Card className="border shadow-md rounded-2xl bg-background">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-6">Send us a message</h2>
+              <h2 className="text-2xl font-bold mb-6">Envie-nos uma mensagem</h2>
               <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Name</label>
-                  <Input placeholder="Your name" className="rounded-xl" />
+                  <label className="text-sm font-medium">Nome</label>
+                  <Input placeholder="Seu nome" className="rounded-xl" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Email</label>
-                  <Input type="email" placeholder="Your email" className="rounded-xl" />
+                  <label className="text-sm font-medium">E-mail</label>
+                  <Input type="email" placeholder="Seu e-mail" className="rounded-xl" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Message</label>
-                  <Textarea placeholder="How can we help?" className="min-h-[150px] rounded-xl" />
+                  <label className="text-sm font-medium">Mensagem</label>
+                  <Textarea placeholder="Como podemos ajudar?" className="min-h-[150px] rounded-xl" />
                 </div>
-                <Button className="w-full rounded-xl">Send Message</Button>
+                <Button className="w-full rounded-xl">Enviar Mensagem</Button>
               </form>
             </CardContent>
           </Card>
